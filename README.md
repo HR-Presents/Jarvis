@@ -1,439 +1,348 @@
 <div align="center">
 
-# J . A . R . V . I . S
+# J.A.R.V.I.S.
 
-### Personal Intelligence & Autonomous Execution System
+### Autonomous Intelligence. Native Execution.
 
-`LISTEN` ── `UNDERSTAND` ── `REASON` ── `EXECUTE`
+`VOICE-FIRST` / `HYBRID INTELLIGENCE` / `WINDOWS NATIVE`
 
-<br>
+![Status](https://img.shields.io/badge/STATUS-ACTIVE_DEVELOPMENT-0d1117?style=flat-square&labelColor=161b22&color=238636)
+![Architecture](https://img.shields.io/badge/ARCHITECTURE-AGENTIC-0d1117?style=flat-square&labelColor=161b22)
+![Platform](https://img.shields.io/badge/PLATFORM-WINDOWS-0d1117?style=flat-square&labelColor=161b22)
 
-![Python](https://img.shields.io/badge/PYTHON-3.12-09090b?style=for-the-badge&logo=python&logoColor=60a5fa)
-![Windows](https://img.shields.io/badge/WINDOWS-NATIVE-09090b?style=for-the-badge&logo=windows&logoColor=60a5fa)
-![AI](https://img.shields.io/badge/INTELLIGENCE-HYBRID-09090b?style=for-the-badge&logo=googlegemini&logoColor=60a5fa)
-![Voice](https://img.shields.io/badge/VOICE-NEURAL-09090b?style=for-the-badge&logoColor=60a5fa)
-
-**An engineering project by [HR-Presents](https://github.com/HR-Presents)**
-
-[Architecture](#system-architecture) · [Capabilities](#execution-engines) · [Intelligence](#intelligence-runtime) · [Deployment](#deployment)
+**Designed & Engineered by [HR-Presents](https://github.com/HR-Presents)**
 
 </div>
 
 ---
 
-## Beyond the conversational interface
+## About
 
-JARVIS is an agentic intelligence system that connects language models to native computer operations.
+JARVIS is a voice-driven autonomous AI agent engineered to connect human intelligence with computer execution.
 
-Built around a voice-first interaction model, JARVIS integrates software engineering, internet research, operating system automation and conversational intelligence into a single execution environment.
+It integrates language models, neural speech, native operating system interfaces and specialized execution engines into a unified personal intelligence system.
 
-The architecture is designed to move beyond passive assistance — interpreting intent, selecting appropriate tools, coordinating operations and returning observable results.
+From developing software and conducting internet research to controlling Windows applications, JARVIS translates natural language into structured, actionable operations.
 
-```text
-USER       "Jarvis, build a Python calculator."
+The objective is simple: **an AI system capable of doing the work, not merely explaining how to do it.**
 
-JARVIS     Interpreting requirements.
-           Generating project files.
-           Validating Python syntax.
-           Project created.
+## Core Systems
 
-USER       "Run project with input 1|25|17|5"
+<table>
+<tr>
+<td width="50%">
 
-OUTPUT     Result: 42.0
-           Process exit code: 0
-```
+### Autonomous Software Engineering
 
-*Illustrative interaction based on a demonstrated development execution.*
+- Natural language to executable software
+- Multi-file project generation
+- Source code analysis
+- Runtime diagnostics
+- Code repair and validation
+- Project recovery and persistence
 
----
+</td>
+<td width="50%">
+
+### Internet Research
+
+- Multi-provider search
+- Intelligent query expansion
+- Web content extraction
+- Evidence-oriented analysis
+- Source-linked findings
+- Persistent research reports
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### Native Windows Automation
+
+- Application discovery and launching
+- Window and interface management
+- Keyboard and desktop interaction
+- Filesystem operations
+- Real-time system telemetry
+- Multi-step task execution
+
+</td>
+<td width="50%">
+
+### Neural Voice Intelligence
+
+- Local speech recognition
+- Natural neural speech synthesis
+- British English voice profile
+- CPU-compatible inference
+- Interruptible audio playback
+- Native speech fallback
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+### Hybrid Conversational Intelligence
+
+Cloud-based reasoning, local language models and deterministic native tools operate through a unified intelligence runtime. JARVIS selects appropriate execution paths according to the nature of the instruction and configured provider availability.
+
+</td>
+</tr>
+</table>
 
 ## System Architecture
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"monospace","primaryColor":"#111827","primaryTextColor":"#f8fafc","primaryBorderColor":"#475569","lineColor":"#64748b","clusterBkg":"#64748b0a","clusterBorder":"#64748b"}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"monospace","primaryColor":"#161b22","primaryTextColor":"#e6edf3","primaryBorderColor":"#30363d","lineColor":"#64748b","clusterBkg":"#64748b08","clusterBorder":"#64748b"}}}%%
 flowchart TB
     USER(("USER"))
 
-    subgraph INTERACTION["01 / HUMAN INTERFACE"]
+    subgraph UI["01 ─ INTERACTION"]
         direction LR
         MIC["Voice Input"]
-        CHAT["Text Input"]
-        STT["Whisper STT"]
+        TEXT["Text Input"]
+        STT["Whisper"]
         MIC --> STT
     end
 
-    subgraph CONTROL["02 / CONTROL PLANE"]
+    subgraph CORE["02 ─ ORCHESTRATION"]
         direction TB
-        RUNTIME["JARVIS Runtime"]
+        RUNTIME["Runtime Controller"]
         INTENT["Intent Classification"]
-        NATIVE["Deterministic Routing"]
-        PLANNER["Workflow Planning"]
+        PLANNER["Task Planner"]
         RUNTIME --> INTENT
-        INTENT --> NATIVE
         INTENT --> PLANNER
     end
 
-    subgraph INTELLIGENCE["03 / INTELLIGENCE PLANE"]
+    subgraph AI["03 ─ INTELLIGENCE"]
         direction LR
-        PROVIDER["Inference Router"]
-        CLOUD["Gemini"]
-        LOCAL["Ollama / Qwen"]
-        PROVIDER --> CLOUD
-        PROVIDER --> LOCAL
-        CLOUD -. Fallback .-> LOCAL
+        NATIVE["Native Tools"]
+        GEMINI["Gemini"]
+        QWEN["Qwen / Ollama"]
+        GEMINI -. Fallback .-> QWEN
     end
 
-    subgraph EXECUTION["04 / EXECUTION PLANE"]
-        direction TB
-        AUTH["Authorization & Validation"]
-        WIN["Windows Engine"]
-        ENG["Engineering Engine"]
-        RES["Research Engine"]
-        AUTH --> WIN & ENG & RES
+    CONTROL["Authorization & Action Validation"]
+
+    subgraph EXEC["04 ─ EXECUTION ENGINES"]
+        direction LR
+        WINDOWS["Windows"]
+        ENGINEERING["Engineering"]
+        RESEARCH["Research"]
     end
 
-    subgraph ASSURANCE["05 / RESULT PROCESSING"]
+    subgraph RESULT["05 ─ RESULT PROCESSING"]
         direction LR
-        VERIFY["Outcome Verification"]
+        VERIFY["Verification"]
         RESPONSE["Response Controller"]
         VERIFY --> RESPONSE
     end
 
-    subgraph OUTPUT["06 / OUTPUT & PERSISTENCE"]
+    subgraph OUTPUT["06 ─ OUTPUT"]
         direction LR
-        DISPLAY["Text Interface"]
-        TTS["Kokoro Neural TTS"]
-        STORAGE[("Local Storage")]
+        DISPLAY["Text Response"]
+        KOKORO["Neural Speech"]
+        STORAGE[("Local Persistence")]
     end
 
-    USER --> MIC & CHAT
-    STT & CHAT --> RUNTIME
-    INTENT --> PROVIDER
-    PLANNER <--> PROVIDER
-    NATIVE & PLANNER --> AUTH
-    WIN & ENG & RES --> VERIFY
-    CLOUD & LOCAL --> RESPONSE
-    RESPONSE --> DISPLAY & TTS
-    ENG & RES --> STORAGE
-    DISPLAY & TTS --> USER
+    USER --> MIC & TEXT
+    STT & TEXT --> RUNTIME
+    INTENT --> NATIVE & GEMINI & QWEN
+    PLANNER <--> GEMINI
+    PLANNER <--> QWEN
+    PLANNER & NATIVE --> CONTROL
+    CONTROL --> WINDOWS & ENGINEERING & RESEARCH
+    WINDOWS & ENGINEERING & RESEARCH --> VERIFY
+    GEMINI & QWEN --> RESPONSE
+    RESPONSE --> DISPLAY & KOKORO
+    ENGINEERING & RESEARCH --> STORAGE
 
-    classDef control fill:#0f172a,stroke:#60a5fa,color:#ffffff,stroke-width:2px
-    classDef model fill:#172554,stroke:#818cf8,color:#ffffff
-    classDef engine fill:#052e2b,stroke:#2dd4bf,color:#ffffff
-    classDef storage fill:#27272a,stroke:#a1a1aa,color:#ffffff
+    classDef core fill:#0d2137,stroke:#58a6ff,color:#ffffff,stroke-width:2px
+    classDef intelligence fill:#172554,stroke:#818cf8,color:#ffffff
+    classDef engine fill:#0d2925,stroke:#3fb950,color:#ffffff
+    classDef output fill:#161b22,stroke:#8b949e,color:#ffffff
 
-    class RUNTIME,INTENT,AUTH,RESPONSE control
-    class PROVIDER,CLOUD,LOCAL model
-    class WIN,ENG,RES,VERIFY engine
-    class STORAGE storage
+    class RUNTIME,INTENT,CONTROL core
+    class GEMINI,QWEN,NATIVE,PLANNER intelligence
+    class WINDOWS,ENGINEERING,RESEARCH engine
+    class VERIFY,RESPONSE,DISPLAY,KOKORO,STORAGE output
 ```
 
-The system separates language interpretation from operational execution. Deterministic tools handle supported native commands, while language models provide reasoning, planning and generation capabilities.
+JARVIS separates intelligence from execution through a layered architecture. Natural language instructions are interpreted by the runtime, routed to appropriate intelligence or execution components, and processed into structured responses.
 
----
+## Intelligence Engine
 
-## Execution Engines
+JARVIS implements a hybrid reasoning architecture combining three computational approaches.
 
-### `01` — Autonomous Software Engineering
-
-A controlled engineering environment capable of translating natural language requirements into executable software.
-
-| Module | Responsibility |
+| Intelligence layer | Responsibility |
 |:---|:---|
-| Project generation | Generate single-file and multi-file Python applications |
-| Validation | Inspect source code and validate syntax |
-| Execution | Run generated programs and collect runtime output |
-| Diagnostics | Inspect errors and identify potential repairs |
-| Recovery | Preserve backups and restore project files |
-| Persistence | Maintain access to previously generated projects |
+| **Deterministic Execution** | Direct execution of supported native operations without unnecessary model inference. |
+| **Cloud Intelligence** | Advanced reasoning, task planning and generation through Google Gemini. |
+| **Local Intelligence** | Local inference and provider fallback through Ollama and Qwen. |
 
 ```mermaid
 flowchart LR
-    A["Requirements"] --> B["Generate"]
-    B --> C["Authorize"]
-    C --> D["Validate"]
-    D --> E["Execute"]
-    E --> F{"Outcome"}
-    F -->|Success| G["Report"]
-    F -->|Error| H["Diagnose"]
-    H --> I["Repair"]
-    I --> D
+    INPUT["Instruction"] --> ROUTER{"Intent Router"}
+
+    ROUTER -->|Native| TOOL["Deterministic Tools"]
+    ROUTER -->|Reasoning| CLOUD["Gemini"]
+    ROUTER -->|Local| LOCAL["Qwen"]
+
+    CLOUD -. Fallback .-> LOCAL
+
+    TOOL & CLOUD & LOCAL --> OUTPUT["Unified Response"]
+
+    classDef node fill:#161b22,stroke:#58a6ff,color:#ffffff
+    class INPUT,ROUTER,TOOL,CLOUD,LOCAL,OUTPUT node
 ```
 
-### `02` — Research Intelligence
-
-An evidence-oriented research pipeline for discovering, retrieving and analyzing online information.
+## Neural Voice Architecture
 
 ```text
-Research request
-  ├── Query expansion
-  ├── Multi-provider search
-  ├── Source selection
-  ├── Webpage extraction
-  ├── Evidence analysis
-  └── Source-linked research report
+  AUDIO INPUT
+       │
+       ▼
+  ┌─────────────────────────────────────┐
+  │ FASTER WHISPER                      │
+  │ Base English · INT8 · CPU           │
+  └──────────────────┬──────────────────┘
+                     │
+                     ▼
+  ┌─────────────────────────────────────┐
+  │ JARVIS INTELLIGENCE RUNTIME         │
+  │ Interpretation · Reasoning · Action │
+  └──────────────────┬──────────────────┘
+                     │
+                     ▼
+  ┌─────────────────────────────────────┐
+  │ KOKORO 82M                          │
+  │ bm_george · Neural Speech · 24 kHz  │
+  └──────────────────┬──────────────────┘
+                     │
+                     ▼
+  AUDIO OUTPUT
 ```
 
-Research is not restricted by a fixed application-level usage quota. External provider limits, website restrictions and network availability apply.
+Speech recognition and synthesis execute locally, with optional cloud intelligence for reasoning and native Windows speech synthesis as a fallback.
 
-### `03` — Native Windows Automation
-
-Direct integration with supported Windows interfaces and system APIs.
-
-| Domain | Operations |
-|:---|:---|
-| Applications | Discovery, launching and window detection |
-| Windows | Switch, minimize, maximize, restore and close |
-| Interaction | Keyboard shortcuts, scrolling and interface inspection |
-| Filesystem | Authorized file creation, reading, searching and organization |
-| Telemetry | CPU, memory, storage and battery information |
-| Orchestration | Structured multi-step desktop operations |
-
-Native operations do not require a language model call for every action.
-
-### `04` — Neural Voice Interface
-
-A local speech pipeline optimized for CPU-compatible operation.
+## Execution Lifecycle
 
 ```mermaid
-flowchart LR
-    MIC["Microphone"] --> STT["Whisper Base"]
-    STT --> CORE["JARVIS"]
-    CORE --> PREP["Speech Processing"]
-    PREP --> TTS["Kokoro 82M"]
-    TTS --> AUDIO["24 kHz Audio"]
-    TTS -. Fallback .-> WIN["Windows TTS"]
-    WIN --> AUDIO
+stateDiagram-v2
+    direction LR
+
+    [*] --> Understand
+    Understand --> Plan
+    Plan --> Authorize
+    Authorize --> Execute: Approved
+    Authorize --> Cancelled: Denied
+    Execute --> Verify
+    Verify --> Completed: Confirmed
+    Verify --> Partial: Unverified
+    Verify --> Failed: Error
+    Failed --> Plan: Supported recovery
+    Completed --> [*]
+    Partial --> [*]
+    Cancelled --> [*]
+    Failed --> [*]
 ```
 
-| Parameter | Configuration |
-|:---|:---|
-| Recognition model | Whisper Base English |
-| Recognition precision | INT8 |
-| Speech model | Kokoro 82M |
-| Voice profile | `bm_george` |
-| Language | British English |
-| Speech output | 24 kHz |
-| Execution device | CPU |
-| Fallback | Windows speech synthesis |
+The execution architecture incorporates structured action validation, authorization, observable result verification and supported recovery mechanisms.
 
-### `05` — Conversational Intelligence
+Accepted operations and verified outcomes are treated separately.
 
-A unified conversational interface supporting technical assistance, contextual reasoning, code generation and general-purpose interaction.
+## Engineering Demonstration
 
-Voice remains the primary interaction mechanism, with text providing an alternative for detailed instructions and reviewing results.
+### Autonomous Programming
 
----
+A generated Python calculator was successfully executed within the JARVIS development environment.
 
-## Intelligence Runtime
+**Natural language instruction**
 
-JARVIS uses a hybrid inference architecture rather than depending on a single model provider.
-
-| Provider | Execution | Responsibility |
-|:---|:---:|:---|
-| Google Gemini | Cloud | Reasoning, planning and generation |
-| Qwen | Local | Conversational inference and fallback |
-| Ollama | Local | Model hosting and inference |
-| Native Python | Local | Deterministic system operations |
-
-```mermaid
-flowchart TD
-    A["Incoming Request"] --> B{"Intent Classification"}
-    B -->|Native operation| C["Deterministic Execution"]
-    B -->|Reasoning| D{"Cloud Available?"}
-    B -->|Multi-step operation| E["Workflow Planner"]
-
-    D -->|Yes| F["Gemini"]
-    D -->|No| G["Local Qwen"]
-    F -. Provider failure .-> G
-
-    E --> H["Validated Action Plan"]
-    H --> I["Authorization"]
-    I --> C
-
-    C & F & G --> J["Structured Response"]
+```text
+Build a Python calculator.
 ```
 
-### Design Principles
+**Program execution**
 
-- **Local-first execution** — supported system operations execute on the host.
-- **Hybrid reasoning** — configurable local and cloud intelligence.
-- **Deterministic routing** — avoid unnecessary inference for predictable operations.
-- **Modular execution** — specialized engines for distinct operational domains.
-- **Observable outcomes** — distinguish execution requests from confirmed results.
+```text
+Run project with input 1|25|17|5
+```
 
----
+**Observed result**
+
+```text
+Result: 42.0
+Process exit code: 0
+```
+
+The engineering engine supports project generation, syntax validation, controlled execution, runtime output collection and persistent project management.
 
 ## Technology Stack
 
 <div align="center">
 
-![Python](https://img.shields.io/badge/Python-111827?style=for-the-badge&logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-111827?style=for-the-badge&logo=pytorch&logoColor=white)
-![Ollama](https://img.shields.io/badge/Ollama-111827?style=for-the-badge&logo=ollama&logoColor=white)
-![Gemini](https://img.shields.io/badge/Gemini-111827?style=for-the-badge&logo=googlegemini&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-111827?style=for-the-badge&logo=sqlite&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-111827?style=for-the-badge&logo=numpy&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-111827?style=for-the-badge&logo=javascript&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-111827?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-111827?style=for-the-badge&logo=css3&logoColor=white)
+### Artificial Intelligence
+
+![Gemini](https://img.shields.io/badge/Google_Gemini-161b22?style=for-the-badge&logo=googlegemini&logoColor=58a6ff)
+![Ollama](https://img.shields.io/badge/Ollama-161b22?style=for-the-badge&logo=ollama&logoColor=white)
+![Qwen](https://img.shields.io/badge/Qwen-161b22?style=for-the-badge&logoColor=white)
+
+### Voice & Machine Learning
+
+![Whisper](https://img.shields.io/badge/Faster_Whisper-161b22?style=for-the-badge&logo=openai&logoColor=white)
+![Kokoro](https://img.shields.io/badge/Kokoro_82M-161b22?style=for-the-badge)
+![PyTorch](https://img.shields.io/badge/PyTorch-161b22?style=for-the-badge&logo=pytorch&logoColor=EE4C2C)
+![NumPy](https://img.shields.io/badge/NumPy-161b22?style=for-the-badge&logo=numpy&logoColor=58a6ff)
+
+### Core Engineering
+
+![Python](https://img.shields.io/badge/Python-161b22?style=for-the-badge&logo=python&logoColor=3776AB)
+![Windows](https://img.shields.io/badge/Win32_API-161b22?style=for-the-badge&logo=windows&logoColor=0078D4)
+![SQLite](https://img.shields.io/badge/SQLite-161b22?style=for-the-badge&logo=sqlite&logoColor=58a6ff)
+
+### Interface
+
+![HTML5](https://img.shields.io/badge/HTML5-161b22?style=for-the-badge&logo=html5&logoColor=E34F26)
+![CSS3](https://img.shields.io/badge/CSS3-161b22?style=for-the-badge&logo=css3&logoColor=1572B6)
+![JavaScript](https://img.shields.io/badge/JavaScript-161b22?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
 
 </div>
 
-| Layer | Implementation |
+## Engineering Principles
+
+| Principle | Implementation |
 |:---|:---|
-| Runtime | Python 3.12 |
-| Intelligence | Gemini, Ollama, Qwen |
-| Speech | Faster Whisper, Kokoro 82M |
-| Audio | PyTorch, SoundDevice, NumPy |
-| Desktop integration | Win32, Pywinauto, PyAutoGUI |
-| Research | HTTP retrieval, Trafilatura |
-| Storage | SQLite, local filesystem |
-| Interface | HTML, CSS, JavaScript |
-| Transport | Authenticated localhost HTTP |
+| Local-first execution | Native operations execute directly on the Windows host. |
+| Hybrid intelligence | Configurable local and cloud inference providers. |
+| Modular architecture | Specialized engines for distinct operational domains. |
+| Human authority | Explicit authorization for sensitive operations. |
+| Observable execution | Distinction between requested and confirmed outcomes. |
+| Persistent intelligence | Local conversation, project and research storage. |
+| Controlled communication | Authenticated localhost interface and credential management. |
 
----
+## Project Status
 
-## Deployment
+JARVIS is an active engineering project with demonstrated neural speech, hybrid inference, native Windows operations, software generation, program execution and internet retrieval.
 
-JARVIS is designed to operate on a Windows host without requiring container infrastructure or a dedicated GPU.
-
-```mermaid
-flowchart TB
-    USER(("User"))
-
-    subgraph HOST["WINDOWS HOST"]
-        UI["Browser Interface"]
-        API["Local HTTP API"]
-        CORE["JARVIS Runtime"]
-        VOICE["Local Speech Models"]
-        OLLAMA["Ollama / Qwen"]
-        OS["Windows APIs"]
-        DB[("Local Data")]
-
-        UI <--> API
-        API <--> CORE
-        CORE <--> VOICE & OLLAMA & OS & DB
-    end
-
-    subgraph EXTERNAL["EXTERNAL SERVICES"]
-        GEMINI["Gemini API"]
-        INTERNET["Internet Sources"]
-    end
-
-    USER <--> UI
-    CORE <--> GEMINI & INTERNET
-```
-
-### Recommended Environment
-
-| Component | Configuration |
-|:---|:---|
-| Operating system | Windows 11 x64 |
-| Python | 3.12 |
-| Processor | Modern multi-core x64 CPU |
-| Memory | 16–32 GB |
-| GPU | Optional |
-| Audio | Microphone and audio output |
-
-Hardware recommendations remain provisional pending deployment benchmarking.
-
-### Repository
-
-```bash
-git clone https://github.com/HR-Presents/Jarvis.git
-cd Jarvis
-```
-
-### Local Intelligence
-
-Install [Ollama](https://ollama.com/) and configure a compatible model.
-
-```bash
-ollama pull qwen3.5:2b
-```
-
-### Cloud Intelligence
-
-Configure Google Gemini using credentials obtained from [Google AI Studio](https://aistudio.google.com/).
-
-API credentials must remain outside version-controlled source files.
-
-The complete installation manifest and distribution launcher are pending release verification.
-
----
-
-## Operational Security
-
-JARVIS incorporates a controlled execution architecture intended to preserve user authority over sensitive operations.
-
-```text
-Instruction
-    │
-    ▼
-Intent validation
-    │
-    ▼
-Authorization ────── Denied ──► Cancelled
-    │
-    ▼
-Supported tool execution
-    │
-    ▼
-Outcome verification
-    │
-    ├── Confirmed
-    ├── Partial / Unverified
-    └── Failed
-```
-
-| Control | Purpose |
-|:---|:---|
-| Authorization | User approval for sensitive operations |
-| Tool validation | Restrict execution to supported interfaces |
-| Workspace boundaries | Restrict managed project and file operations |
-| Session authentication | Protect local browser communication |
-| Credential management | Keep provider credentials outside source code |
-| Cancellation | Cooperatively interrupt supported tasks |
-| Recovery | Preserve project backups and restoration options |
-
-Generated software requires review before execution. Workspace boundaries are not a complete operating system sandbox.
-
----
-
-## Engineering Status
-
-| Subsystem | Development validation |
-|:---|:---:|
-| Hybrid AI inference | Demonstrated |
-| Neural speech synthesis | Demonstrated |
-| Voice recognition | Demonstrated |
-| Windows application launching | Demonstrated |
-| System telemetry | Demonstrated |
-| Software generation | Demonstrated |
-| Program execution | Demonstrated |
-| Internet retrieval | Demonstrated |
-| Research synthesis | Refinement |
-| Application verification | Refinement |
-| Complex workflows | Validation |
-| Client deployment | Pending |
-
-JARVIS is an active engineering project. Development demonstrations do not imply unrestricted Windows control, independently verified research accuracy or production certification.
+Complex workflow reliability, application verification and research synthesis remain under refinement. Generated software requires appropriate review, and external service limits apply to online capabilities.
 
 ---
 
 <div align="center">
 
-### HR-PRESENTS
+# HR-PRESENTS
 
-**Artificial Intelligence · Systems Engineering · Automation**
+**Artificial Intelligence · Systems Engineering · Autonomous Automation**
 
-[![GitHub](https://img.shields.io/badge/HR--Presents-09090b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/HR-Presents)
+[![GitHub](https://img.shields.io/badge/Explore_HR--Presents-161b22?style=for-the-badge&logo=github&logoColor=white)](https://github.com/HR-Presents)
 
 <br>
 
-**J . A . R . V . I . S**
+**J.A.R.V.I.S.**
 
-`INTELLIGENCE IS THE INPUT. EXECUTION IS THE OUTPUT.`
+*Beyond conversation. Into execution.*
 
 </div>
