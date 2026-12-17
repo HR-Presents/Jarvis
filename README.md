@@ -1,74 +1,79 @@
-<div align="center">
-
-<img src="assets/banner.svg" alt="JARVIS — autonomous personal intelligence" width="100%" />
+# JARVIS
 
 **Voice-first intelligence with native Windows execution.**
 
-[Architecture](#architecture) · [Intelligence](#intelligence) · [Engineering](#engineering) · [Technology](#technology)
+A Windows desktop assistant developed by [HR-Presents](https://github.com/HR-Presents), connecting hybrid language-model inference to controlled software engineering, online research and desktop operations.
 
-</div>
+> Development showcase · Phase 5.1 architecture · Live target-device validation remains in progress.
 
-## Overview
+## Core capabilities
 
-JARVIS connects natural-language reasoning to real computer operations. Its hybrid runtime combines local speech models, cloud and local language models, and deterministic Windows tools to generate software, retrieve online evidence and execute supported desktop tasks.
+| System | Capability |
+|---|---|
+| Software engineering | Multi-file Python generation, syntax checks, reviewed execution, repair proposals and revision restoration |
+| Research | Search, page extraction, evidence ranking, citation screening and saved reports |
+| Windows automation | Application and window operations, file management, UI interaction and telemetry |
+| Voice | Local transcription, optional transcript review, capture controls and spoken responses |
+| Intelligence | Cloud and local inference, native command routing and structured workflows |
 
-## Core systems
+## System architecture
 
-| System | Engineering capability |
-|:--|:--|
-| **Software engineering** | Multi-file Python generation, syntax validation, controlled execution, diagnostics and recovery. |
-| **Research** | Query expansion, search, content extraction, evidence analysis and saved reports. |
-| **Windows automation** | Application discovery, window management, desktop interaction, file operations and telemetry. |
-| **Voice** | Local recognition and neural speech synthesis with native speech fallback. |
-| **Conversational intelligence** | Hybrid inference, contextual interaction and structured task planning. |
+![Logical system architecture](assets/system-architecture.svg)
 
-## Architecture
+Phase 5.1 extends the installed Python backend through an instrumented desktop bridge. The React interface delegates execution to the existing runtime rather than running a second inference server. Local storage retains conversation memory, workspace files and project revision records.
 
-<img src="assets/architecture.svg" alt="Logical system architecture" width="100%" />
+## Hybrid intelligence
 
-The runtime separates interpretation from execution. Supported native commands can bypass model inference; sensitive actions require authorization. Outcome processing distinguishes confirmed results from accepted or unverified actions.
+![Intelligence routing](assets/intelligence-routing.svg)
 
-## Intelligence
+Supported native requests can bypass language-model inference. Direct fast chat can use Groq when cloud access is enabled; coding retains a Gemini preference. Ollama provides local Qwen inference and applicable fallback. Ask only bypasses agent tools. Provider availability and quotas apply.
 
-<img src="assets/intelligence.svg" alt="Hybrid intelligence routing" width="100%" />
+## Software engineering
 
-Gemini provides cloud reasoning, while Qwen through Ollama provides local inference and fallback. Structured workflows coordinate supported tools rather than granting unrestricted system access.
+![Reviewed engineering pipeline](assets/engineering-pipeline.svg)
 
-<img src="assets/voice.svg" alt="Neural voice pipeline" width="100%" />
+Generation uses a file manifest and staged file creation with syntax checks. Execution requires separate approval. Project repair uses a reviewed proposal, tests on copies and explicit write approval before applying a passing candidate. Revision restoration checks content hashes. Startup success alone does not establish functional correctness.
 
-## Engineering
+## Voice and desktop execution
 
-Development demonstrations include:
+![Voice and desktop execution](assets/execution-lifecycle.svg)
+
+Local speech recognition supports microphone monitoring, early finish, cancellation and optional transcript review. Workflow approval and cooperative stopping control subsequent dispatch; they cannot undo completed actions or interrupt every running operation.
+
+## Engineering evidence
+
+Previously documented development demonstrations:
 
 | Operation | Observed result |
-|:--|:--|
-| Generate and run a Python calculator | `Result: 42.0` · exit code `0` |
-| Launch Notepad and write text | Content verified in the window and on disk |
-| Retrieve system information | Native Windows telemetry returned |
-| Conduct online research | Search results retrieved and reports saved |
+|---|---|
+| Python calculator | Result: 42.0; exit code 0 |
+| Notepad interaction | Content verified in the window and on disk |
+| System information | Native Windows telemetry returned |
+| Online research | Search results retrieved and reports saved |
 | Neural speech | Local Kokoro speech generated and played |
 
-The local interface supports voice, text, approvals, task state and source-linked results. Local HTTP authentication, credential management, workspace boundaries and cooperative cancellation provide operational controls; they do not constitute a full OS sandbox.
+These are development demonstrations, not independently reproduced benchmarks. Offline test harnesses use simulated providers and devices. Live workflow, provider, repair and target-device validation remain necessary.
 
 ## Technology
 
 | Layer | Technologies |
-|:--|:--|
-| Runtime | Python 3.12 · SQLite |
-| Intelligence | Gemini · Qwen · Ollama |
-| Speech | Faster Whisper · Kokoro 82M · PyTorch · SoundDevice |
-| Desktop | Win32 · UI Automation · PyAutoGUI · psutil |
-| Research | DDGS · HTTPX · Trafilatura |
-| Interface | HTML · CSS · JavaScript · localhost HTTP |
+|---|---|
+| Interface | React, TypeScript, Vite, Tailwind CSS, Three.js |
+| Desktop bridge | Python, pywebview |
+| Intelligence | Groq, Gemini, Ollama, Qwen |
+| Voice | Faster Whisper, SoundDevice, Kokoro (documented base runtime) |
+| Windows | Win32, pywinauto, PyAutoGUI, psutil |
+| Research | DDGS, HTTPX, Trafilatura |
+| Persistence | SQLite, workspace files, OS keyring |
 
-<sub>Development status: core capabilities demonstrated; complex workflows, application verification, research synthesis and client deployment remain under validation. External service limits apply.</sub>
+## Operational boundaries
+
+Generated code and approved tests execute with the user's account privileges, not inside a full OS sandbox. Research citation checks do not establish source truth. Cloud requests may transmit submitted content to external providers. Project repairs are bounded by supported file layouts and test quality. No unrestricted Windows control, unlimited provider access or guaranteed autonomous correctness is claimed.
+
+## Availability
+
+This repository is a public engineering showcase; the application implementation and distribution package are not included. Architecture diagrams describe the documented Phase 5.1 design, not a certified deployment or exhaustive call graph.
 
 ---
 
-<div align="center">
-
-**[HR-Presents](https://github.com/HR-Presents)**
-
-Intelligence systems · Software engineering · Automation
-
-</div>
+**[HR-Presents](https://github.com/HR-Presents)** · Intelligence systems · Software engineering · Automation
