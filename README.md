@@ -16,7 +16,7 @@ Voice-First · Hybrid Intelligence · Native Windows Automation · Reviewed Soft
 
 JARVIS is a Windows desktop intelligence system connecting conversational AI with specialized research, software engineering and computer automation tools. The Phase 5.1 launcher extends the installed Python backend through runtime wrappers and a React desktop interface.
 
-This repository is a public engineering showcase, not a source distribution. The workflows describe documented implementation behavior; live validation is incomplete.
+**Release profile:** Phase 5.1 · Windows desktop · Private distribution. This public repository documents the architecture and deployment of the authorized package.
 
 <a name="navigation"></a>
 
@@ -25,6 +25,19 @@ This repository is a public engineering showcase, not a source distribution. The
 [Purpose](#why-jarvis) · [Capabilities](#core-capabilities) · [Architecture](#platform-architecture) · [Routing](#intelligence-routing) · [Engineering](#software-engineering) · [Repair](#project-repair-and-restoration) · [Research](#internet-research) · [Windows](#windows-execution) · [Voice](#voice-lifecycle) · [Controls](#workflow-controls) · [Validation](#demonstration-and-validation) · [Technology](#technology) · [Installation](#installation) · [Configuration](#configuration) · [Testing](#testing) · [Troubleshooting](#troubleshooting)
 
 ---
+
+## ⚡ Quick Start
+
+Already have the authorized backend and Phase 5.1 package? With the backend virtual environment and models installed, run:
+
+```powershell
+$env:JARVIS_ROOT = "$HOME\HR-Presents\JARVIS"
+Set-Location "$HOME\HR-Presents\JARVIS-Phase5-1"
+& "$env:JARVIS_ROOT\.venv\Scripts\python.exe" .\launch.py --check
+if ($LASTEXITCODE -eq 0) { .\Start-Jarvis.cmd }
+```
+
+New installation? Follow the [full deployment guide](#installation) below. The public repository does not contain the executable package.
 
 <a name="why-jarvis"></a>
 
@@ -125,6 +138,11 @@ flowchart TB
     I --> K
     RT --> OUT[Result and response]
     OUT --> F
+    style UI fill:#dbeafe,stroke:#2563eb,color:#172554
+    style EXT fill:#ede9fe,stroke:#7c3aed,color:#2e1065
+    style BASE fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    style TOOLS fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style STORE fill:#f1f5f9,stroke:#64748b,color:#0f172a
     classDef decision fill:#fef3c7,stroke:#b45309,color:#78350f;
     classDef boundary fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e;
 ```
@@ -456,7 +474,14 @@ Install the dependency manifest supplied with the authorized backend. If that ma
 & $python -m pip check
 ```
 
-The audit confirms the installed packages but does not establish the filename or contents of a distributed requirements manifest. If none is supplied, obtain the release-specific manifest and voice assets from HR-Presents rather than guessing dependencies. A clean-machine installation has not yet been validated.
+If no release manifest is supplied, the [audited dependency snapshot](requirements-audited.txt) records the exact observed Python environment. Save that file locally and use it as a reconstruction candidate:
+
+```powershell
+& $python -m pip install -r "$HOME\Downloads\requirements-audited.txt"
+& $python -m pip check
+```
+
+Prefer the authorized release manifest when available. The snapshot includes transitive and optional packages; it is not a validated portable lockfile. Obtain the matching voice assets with the private package. Clean-machine installation remains unverified.
 
 ### 4. Prepare local inference
 
@@ -485,7 +510,7 @@ Ensure Ollama is running and the model selected by the backend is installed. Pul
 | Gemini | Cloud coding route | Obtain a key from [Google AI Studio](https://aistudio.google.com/) |
 | Ollama | Local inference and repair | Run the local service and install the configured model |
 
-Open the application using the launch steps below. In Settings, save and test the desired Groq or Gemini key and select Cloud first or Local only. Credentials are managed by the Python backend using keyring. Never commit keys or paste them into the README. Cloud quotas and availability apply; local-only chat does not make internet research offline.
+Open the application using the launch steps below. In Settings, save and test the desired Groq or Gemini key and select Cloud first or Local only. Earlier development demonstrations used Groq `openai/gpt-oss-20b` and `openai/gpt-oss-120b`; these are historical tested models, not confirmed current defaults. The audited local inventory contains `qwen3.5:0.8b`, `qwen3.5:2b` and `qwen3.5:4b`. The exact Gemini model and active routing defaults are release-dependent and were not established by the installation audit. Credentials are managed by the Python backend using keyring. Never commit keys or paste them into the README. Cloud quotas and availability apply; local-only chat does not make internet research offline.
 
 ## ▶️ Launch JARVIS
 
@@ -582,4 +607,18 @@ JARVIS is a development-stage system for supported desktop tasks. It does not gu
 
 ---
 
-**[HR-Presents](https://github.com/HR-Presents)** · Intelligence systems · Software engineering · Automation
+## 🧭 Release & Engineering Roadmap
+
+| Milestone | Status |
+|---|---|
+| Phase 5.1 desktop integration | Implemented in audited package |
+| Reviewed engineering and project repair | Implemented; live acceptance pending |
+| Clean Windows installation | Planned validation |
+| Provider latency and task success benchmarks | Planned measurement |
+| Release-specific dependency lock and distribution checks | Planned validation |
+
+## 👥 Development
+
+Developed by **[HR-Presents](https://github.com/HR-Presents)**.
+
+Intelligence systems · Software engineering · Automation
